@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal del Productor - Alta de Nueva Añada</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: '#722F37', // Tono burdeos elegante
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen">
+
+  <div class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
+    <!-- Cabecera -->
+    <header class="mb-10 text-center">
+      <h1 class="text-3xl font-serif font-bold text-wine mb-2">Portal del Productor - Grafo Vitivinícola</h1>
+      <p class="text-slate-600 font-medium text-lg">Bienvenido, Bodegas Marqués de Riscal</p>
+    </header>
+
+    <!-- Formulario principal -->
+    <form id="vintage-form" class="bg-white shadow-lg rounded-xl p-8 border border-slate-100">
+
+      <!-- 1. Identificación del Producto -->
+      <fieldset class="mb-10 bg-slate-50 border border-slate-200 p-6 rounded-lg shadow-sm">
+        <legend class="text-xl font-serif font-bold text-slate-800 px-3 bg-slate-50 rounded-md">1. Identificación del Producto</legend>
+        <p class="text-sm text-slate-500 mb-5 px-1">Verifique que está añadiendo la añada al vino correcto. (Datos bloqueados desde sistema central)</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Marca</label>
+            <input type="text" value="Marqués de Riscal" disabled readonly
+              class="w-full bg-slate-200 text-slate-500 border border-slate-300 rounded-md py-2.5 px-3 cursor-not-allowed focus:outline-none"
+              data-node="Wine" data-property="brand">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Etiqueta/Submarca</label>
+            <input type="text" value="Reserva" disabled readonly
+              class="w-full bg-slate-200 text-slate-500 border border-slate-300 rounded-md py-2.5 px-3 cursor-not-allowed focus:outline-none"
+              data-node="Wine" data-property="label">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. Datos Técnicos de la Añada -->
+      <fieldset class="mb-10">
+        <legend class="text-xl font-serif font-bold text-slate-800 mb-5 border-b border-slate-200 pb-2 w-full">2. Datos Técnicos de la Añada</legend>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Año de la Cosecha <span class="text-red-500">*</span></label>
+            <input type="number" required min="1900" max="2100" step="1" placeholder="Ej. 2021"
+              class="w-full border border-slate-300 rounded-md py-2.5 px-3 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine transition-shadow"
+              data-node="Vintage" data-property="year">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Volumen de Producción (Botellas) <span class="text-red-500">*</span></label>
+            <input type="number" required min="1" step="1" placeholder="Ej. 50000"
+              class="w-full border border-slate-300 rounded-md py-2.5 px-3 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine transition-shadow"
+              data-node="Vintage" data-property="production_volume">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Grado Alcohólico Real (% ABV) <span class="text-red-500">*</span></label>
+            <input type="number" required min="0" max="100" step="0.1" placeholder="Ej. 14.2"
+              class="w-full border border-slate-300 rounded-md py-2.5 px-3 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine transition-shadow"
+              data-node="Vintage" data-property="abv">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">Crianza Real (Meses en barrica) <span class="text-red-500">*</span></label>
+            <input type="number" required min="0" step="1" placeholder="Ej. 24"
+              class="w-full border border-slate-300 rounded-md py-2.5 px-3 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine transition-shadow"
+              data-node="Vintage" data-property="aging_months">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. Origen y Composición (Terroir y Agronomía) -->
+      <fieldset class="mb-10">
+        <legend class="text-xl font-serif font-bold text-slate-800 mb-5 border-b border-slate-200 pb-2 w-full">3. Origen y Composición</legend>
+
+        <div class="mb-8">
+          <label class="block text-sm font-semibold text-slate-700 mb-1.5">Viñedo/s de Procedencia <span class="text-red-500">*</span></label>
+          <select multiple required size="4"
+            class="w-full border border-slate-300 rounded-md py-2 px-3 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine transition-shadow"
+            data-node="Vintage" data-property="vineyards">
+            <option value="Vina El Chugo">Viña El Chugo</option>
+            <option value="Pago Valdepusa">Pago Valdepusa</option>
+            <option value="Finca Las Tapias">Finca Las Tapias</option>
+            <option value="Viña Lanciano">Viña Lanciano</option>
+          </select>
+          <p class="text-xs text-slate-500 mt-1.5 font-medium">Mantenga pulsado Ctrl (Windows) o Cmd (Mac) para seleccionar múltiples parcelas.</p>
+        </div>
+
+        <div class="bg-slate-50 p-6 rounded-lg border border-slate-200">
+          <div class="flex justify-between items-center mb-4 border-b border-slate-200 pb-2">
+            <label class="block text-sm font-semibold text-slate-700">Coupage Real (Uvas) <span class="text-red-500">*</span></label>
+            <div class="text-sm font-bold flex items-center gap-2">
+              <span>Total:</span>
+              <span id="coupage-total" class="px-2.5 py-1 rounded-md text-white bg-orange-500 transition-colors duration-300">0%</span>
+            </div>
+          </div>
+
+          <div id="coupage-container" class="space-y-3">
+            <!-- Dynamic rows will go here -->
+          </div>
+
+          <div class="mt-5 flex justify-between items-start">
+            <button type="button" id="add-grape-btn" class="text-sm text-wine font-semibold hover:text-red-900 focus:outline-none flex items-center transition-colors">
+              <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+              Añadir Variedad
+            </button>
+            <p id="coupage-warning" class="text-sm text-orange-600 font-medium">El coupage total debe sumar exactamente 100%.</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Comercialización -->
+      <fieldset class="mb-10">
+        <legend class="text-xl font-serif font-bold text-slate-800 mb-5 border-b border-slate-200 pb-2 w-full">4. Comercialización</legend>
+
+        <label class="block text-sm font-semibold text-slate-700 mb-3">Formatos Disponibles</label>
+        <div class="flex flex-wrap gap-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" value="0.375" class="h-4.5 w-4.5 text-wine focus:ring-wine border-slate-300 rounded cursor-pointer" data-node="Vintage" data-property="formats">
+            <span class="ml-2.5 text-sm font-medium text-slate-700">0.375L (Media Botella)</span>
+          </label>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" value="0.75" class="h-4.5 w-4.5 text-wine focus:ring-wine border-slate-300 rounded cursor-pointer" data-node="Vintage" data-property="formats" checked>
+            <span class="ml-2.5 text-sm font-medium text-slate-700">0.75L (Estándar)</span>
+          </label>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" value="1.5" class="h-4.5 w-4.5 text-wine focus:ring-wine border-slate-300 rounded cursor-pointer" data-node="Vintage" data-property="formats">
+            <span class="ml-2.5 text-sm font-medium text-slate-700">1.5L (Magnum)</span>
+          </label>
+          <label class="inline-flex items-center cursor-pointer">
+            <input type="checkbox" value="3" class="h-4.5 w-4.5 text-wine focus:ring-wine border-slate-300 rounded cursor-pointer" data-node="Vintage" data-property="formats">
+            <span class="ml-2.5 text-sm font-medium text-slate-700">3L (Jeroboam)</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Pie del Formulario -->
+      <div class="pt-6 mt-8 border-t border-slate-200 flex flex-col items-center">
+        <button type="submit" class="w-full md:w-auto bg-wine hover:bg-[#5a252b] text-white font-bold text-lg py-3.5 px-10 rounded-md shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-wine transform hover:-translate-y-0.5">
+          Certificar y Registrar Añada
+        </button>
+        <p class="text-xs text-slate-500 mt-5 text-center max-w-2xl leading-relaxed">
+          <strong class="font-semibold text-slate-600">Declaración Jurada:</strong> Al hacer clic en "Certificar y Registrar Añada", usted confirma que los datos introducidos son veraces y exactos. Estos datos alimentarán la base de datos oficial del Grafo Vitivinícola y serán utilizados para certificar la trazabilidad, procedencia y composición exacta del producto en el mercado.
+        </p>
+      </div>
+
+    </form>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Lista de variedades solicitadas
+      const grapeVarieties = [
+        "Tempranillo", "Garnacha", "Graciano", "Mazuelo", "Cabernet Sauvignon",
+        "Merlot", "Syrah", "Verdejo", "Viura", "Albariño"
+      ];
+
+      const container = document.getElementById('coupage-container');
+      const addBtn = document.getElementById('add-grape-btn');
+      const totalDisplay = document.getElementById('coupage-total');
+      const warningDisplay = document.getElementById('coupage-warning');
+      const form = document.getElementById('vintage-form');
+
+      function createRow() {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 mb-2 animate-[fadeIn_0.3s_ease-in-out]';
+
+        // Select de variedad
+        const selectWrap = document.createElement('div');
+        selectWrap.className = 'flex-grow';
+        const select = document.createElement('select');
+        select.required = true;
+        select.className = 'w-full border border-slate-300 rounded-md py-2.5 px-3 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine bg-white';
+        select.setAttribute('data-node', 'Composition');
+        select.setAttribute('data-property', 'grape_variety');
+
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        defaultOption.textContent = 'Seleccione variedad...';
+        select.appendChild(defaultOption);
+
+        grapeVarieties.forEach(grape => {
+          const option = document.createElement('option');
+          option.value = grape;
+          option.textContent = grape;
+          select.appendChild(option);
+        });
+        selectWrap.appendChild(select);
+
+        // Input de porcentaje
+        const inputWrap = document.createElement('div');
+        inputWrap.className = 'w-32 relative';
+        const input = document.createElement('input');
+        input.type = 'number';
+        input.required = true;
+        input.min = '0';
+        input.max = '100';
+        input.step = '0.1';
+        input.placeholder = '0.0';
+        input.className = 'w-full border border-slate-300 rounded-md py-2.5 px-3 pr-8 focus:outline-none focus:ring-2 focus:ring-wine focus:border-wine text-right font-medium coupage-input';
+        input.setAttribute('data-node', 'Composition');
+        input.setAttribute('data-property', 'percentage');
+
+        const percentSign = document.createElement('span');
+        percentSign.className = 'absolute right-3 top-3 text-slate-500 font-medium';
+        percentSign.textContent = '%';
+
+        inputWrap.appendChild(input);
+        inputWrap.appendChild(percentSign);
+
+        // Botón eliminar
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'text-slate-400 hover:text-red-600 p-2 transition-colors focus:outline-none';
+        removeBtn.title = 'Eliminar variedad';
+        removeBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>';
+
+        removeBtn.addEventListener('click', () => {
+          container.removeChild(row);
+          calculateTotal();
+        });
+
+        // Event listener para recálculo en vivo
+        input.addEventListener('input', calculateTotal);
+
+        row.appendChild(selectWrap);
+        row.appendChild(inputWrap);
+        row.appendChild(removeBtn);
+
+        container.appendChild(row);
+      }
+
+      function calculateTotal() {
+        const inputs = document.querySelectorAll('.coupage-input');
+        let total = 0;
+        inputs.forEach(input => {
+          total += parseFloat(input.value) || 0;
+        });
+
+        // Redondear a 1 decimal para evitar problemas de coma flotante en JS
+        total = Math.round(total * 10) / 10;
+
+        totalDisplay.textContent = total + '%';
+
+        // Lógica de indicador visual y mensajes
+        if (total === 100) {
+          totalDisplay.classList.remove('bg-orange-500', 'bg-red-600');
+          totalDisplay.classList.add('bg-green-600');
+          warningDisplay.classList.replace('text-orange-600', 'text-green-600');
+          warningDisplay.classList.replace('text-red-600', 'text-green-600');
+          warningDisplay.textContent = '✓ Coupage correcto (100%)';
+        } else if (total > 100) {
+          totalDisplay.classList.remove('bg-green-600', 'bg-orange-500');
+          totalDisplay.classList.add('bg-red-600');
+          warningDisplay.classList.replace('text-green-600', 'text-red-600');
+          warningDisplay.classList.replace('text-orange-600', 'text-red-600');
+          warningDisplay.textContent = '¡Error! El coupage total excede el 100%.';
+        } else {
+          totalDisplay.classList.remove('bg-green-600', 'bg-red-600');
+          totalDisplay.classList.add('bg-orange-500');
+          warningDisplay.classList.replace('text-green-600', 'text-orange-600');
+          warningDisplay.classList.replace('text-red-600', 'text-orange-600');
+          warningDisplay.textContent = 'El coupage total debe sumar exactamente 100%.';
+        }
+      }
+
+      addBtn.addEventListener('click', createRow);
+
+      // Validación al enviar el formulario
+      form.addEventListener('submit', (e) => {
+        const inputs = document.querySelectorAll('.coupage-input');
+        let total = 0;
+        inputs.forEach(input => {
+          total += parseFloat(input.value) || 0;
+        });
+        total = Math.round(total * 10) / 10;
+
+        if (total !== 100) {
+          e.preventDefault(); // Detenemos el envío
+          alert('El porcentaje del coupage debe sumar exactamente 100% para poder registrar la añada. Actualmente suma ' + total + '%.');
+
+          // Efecto de parpadeo en el total para llamar la atención
+          totalDisplay.classList.add('animate-pulse');
+          setTimeout(() => totalDisplay.classList.remove('animate-pulse'), 1500);
+          return;
+        }
+
+        // Si todo va bien (Aquí iría la lógica de recolección de datos Neo4j)
+        e.preventDefault(); // Prevenimos por ahora para demo
+        alert('¡Añada certificada y registrada con éxito! Los datos han sido estructurados para el Grafo de Conocimiento.');
+        form.reset();
+        container.innerHTML = '';
+        createRow();
+        calculateTotal();
+      });
+
+      // Añadimos keyframes para animaciones suaves
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(-5px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+      `;
+      document.head.appendChild(style);
+
+      // Inicializar con una fila vacía
+      createRow();
+      calculateTotal();
+    });
+  </script>
+</body>
+</html>
